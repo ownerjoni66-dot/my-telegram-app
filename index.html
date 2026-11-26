@@ -4,176 +4,302 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Apps Terminal</title>
+<meta name="theme-color" content="#050505">
+<title>GORILLA | MY APPS SPACE</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 
+:root{
+ --black:#050505;
+ --green:#00ff41;
+ --red:#ff2020;
+ --dark:#0b0b0b;
+}
+
 body{
-  background:#020504;
-  color:#00ff66;
-  font-family:monospace;
-  min-height:100vh;
-  overflow-x:hidden;
+ background:var(--black);
+ color:white;
+ font-family:Arial,sans-serif;
+ overflow-x:hidden;
 }
 
-/* Falling code background */
+/* MATRIX */
 #matrix{
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:0;
-  opacity:.20;
-  pointer-events:none;
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:-2;
+ opacity:.25;
 }
 
-/* Background light */
-body:after{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  background:
-    radial-gradient(ellipse at 50% 0%, #00ff661b, transparent 55%),
-    radial-gradient(ellipse at 100% 100%, #00aa4410, transparent 60%);
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ background:
+ radial-gradient(ellipse at 50% 20%,#00ff4115,transparent 55%),
+ radial-gradient(ellipse at 90% 80%,#ff000015,transparent 45%);
 }
 
 .container{
-  position:relative;
-  z-index:2;
-  max-width:700px;
-  margin:auto;
-  padding:25px 16px 40px;
+ width:100%;
+ max-width:850px;
+ margin:auto;
+ padding:20px 15px 40px;
 }
 
-/* App list */
+/* TOP BAR */
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:17px;
+ background:#080808;
+ border:1px solid #00ff4130;
+ border-radius:10px;
+ box-shadow:0 0 15px #00ff4110;
+}
+
+.topbar h2{
+ font-size:16px;
+ letter-spacing:2px;
+ color:var(--green);
+}
+
+.online{
+ color:var(--green);
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+.online span{
+ display:inline-block;
+ width:7px;
+ height:7px;
+ background:var(--green);
+ border-radius:50%;
+ box-shadow:0 0 10px var(--green);
+ margin-right:5px;
+}
+
+/* HERO */
+.hero{
+ text-align:center;
+ padding:55px 5px 45px;
+}
+
+/* GORILLA IMAGE */
+.orb{
+ width:155px;
+ height:155px;
+ margin:0 auto 32px;
+ padding:5px;
+ border-radius:50%;
+ background:linear-gradient(135deg,var(--green),var(--red),var(--green));
+ box-shadow:
+ 0 0 15px var(--green),
+ 0 0 35px #00ff4160,
+ 0 0 55px #ff202050;
+ animation:pulse 3s infinite alternate;
+}
+
+.orb img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:center;
+ border-radius:50%;
+ border:3px solid #050505;
+}
+
+@keyframes pulse{
+ from{box-shadow:0 0 12px var(--green),0 0 25px #00ff4140}
+ to{box-shadow:0 0 25px var(--red),0 0 50px var(--green)}
+}
+
+h1{
+ color:white;
+ font-size:clamp(25px,7vw,43px);
+ letter-spacing:4px;
+ text-shadow:0 0 12px var(--green);
+ margin-bottom:15px;
+}
+
+.subtitle{
+ color:#aaa;
+ font-size:12px;
+ letter-spacing:3px;
+ line-height:2;
+}
+
+.subtitle b{color:var(--green)}
+
+/* SECTION */
+.section-title{
+ text-align:center;
+ color:var(--green);
+ font-size:20px;
+ letter-spacing:3px;
+ margin:25px 0 28px;
+ text-shadow:0 0 12px #00ff4180;
+}
+
+.section-title:after{
+ content:"";
+ display:block;
+ width:80px;
+ height:2px;
+ background:var(--red);
+ margin:13px auto 0;
+ box-shadow:0 0 10px var(--red);
+}
+
+/* APP GRID */
 .apps{
-  display:flex;
-  flex-direction:column;
-  gap:15px;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;
 }
 
-.app{
-  display:flex;
-  align-items:center;
-  gap:15px;
-  padding:14px;
-  background:rgba(4,15,8,.88);
-  border:1px solid #00ff663d;
-  border-radius:12px;
-  box-shadow:0 0 12px #00ff6610;
-  transition:.25s;
+.card{
+ position:relative;
+ background:linear-gradient(145deg,#111,#060606);
+ border:1px solid #00ff4140;
+ border-radius:16px;
+ padding:22px 12px;
+ text-align:center;
+ overflow:hidden;
+ transition:.3s;
 }
 
-.app:hover{
-  border-color:#00ff66;
-  box-shadow:0 0 18px #00ff6630;
-  transform:translateY(-2px);
+.card:before{
+ content:"";
+ position:absolute;
+ top:0;
+ left:0;
+ width:3px;
+ height:100%;
+ background:var(--green);
+ box-shadow:0 0 15px var(--green);
 }
 
-/* Hacking style logo */
+.card:hover{
+ transform:translateY(-5px);
+ border-color:var(--green);
+ box-shadow:0 0 22px #00ff4125;
+}
+
+/* APP ICON */
 .logo{
-  width:58px;
-  height:58px;
-  flex-shrink:0;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  border:1px solid #00ff6680;
-  border-radius:10px;
-  background:#07140b;
-  box-shadow:inset 0 0 15px #00ff6612,0 0 12px #00ff6610;
-  font-size:27px;
-  color:#00ff66;
+ width:85px;
+ height:85px;
+ margin:0 auto 20px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:20px;
+ background:#080e09;
+ border:1px solid var(--green);
+ color:var(--green);
+ font-size:38px;
+ text-shadow:0 0 15px var(--green);
+ box-shadow:0 0 15px #00ff4125;
 }
 
-.info{
-  flex:1;
-  min-width:0;
+.card:nth-child(even) .logo{
+ border-color:var(--red);
+ color:var(--red);
+ text-shadow:0 0 15px var(--red);
 }
 
-.name{
-  font-size:14px;
-  color:#00ff80;
-  letter-spacing:1px;
-  margin-bottom:6px;
-  overflow-wrap:anywhere;
+/* APP NAME */
+.app-name{
+ min-height:45px;
+ color:white;
+ font-size:14px;
+ line-height:1.5;
+ letter-spacing:1px;
+ margin-bottom:22px;
+ overflow-wrap:anywhere;
 }
 
-.desc{
-  font-size:10px;
-  color:#78ad89;
-}
-
+/* BUTTON */
 .open{
-  display:inline-block;
-  text-decoration:none;
-  color:#00ff66;
-  border:1px solid #00ff6680;
-  border-radius:6px;
-  padding:9px 12px;
-  font-size:11px;
-  background:#00ff6609;
-  white-space:nowrap;
+ display:inline-block;
+ text-decoration:none;
+ padding:12px 17px;
+ border-radius:7px;
+ color:var(--green);
+ border:1px solid var(--green);
+ background:#00ff4110;
+ font-size:11px;
+ font-weight:bold;
+ letter-spacing:1px;
+ box-shadow:0 0 12px #00ff4120;
+ transition:.3s;
 }
 
 .open:hover{
-  background:#00ff66;
-  color:#001b08;
-  box-shadow:0 0 15px #00ff66;
+ background:var(--green);
+ color:black;
+ box-shadow:0 0 22px var(--green);
 }
 
-/* Social links */
+/* SOCIAL */
 .social{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin-top:25px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:13px;
+ margin-top:25px;
 }
 
 .social a{
-  text-align:center;
-  text-decoration:none;
-  color:#00ff66;
-  border:1px solid #00ff6655;
-  padding:14px 8px;
-  border-radius:9px;
-  background:#061009;
-  font-size:12px;
-  transition:.2s;
+ padding:16px 8px;
+ text-align:center;
+ text-decoration:none;
+ color:var(--green);
+ border:1px solid #00ff4160;
+ background:#090909;
+ border-radius:9px;
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+
+.social a:last-child{
+ color:var(--red);
+ border-color:#ff202060;
 }
 
 .social a:hover{
-  box-shadow:0 0 15px #00ff6633;
-  border-color:#00ff66;
+ box-shadow:0 0 18px #00ff4130;
 }
 
-/* Scan line */
-.scan{
-  position:fixed;
-  left:0;
-  top:-10%;
-  width:100%;
-  height:2px;
-  background:#00ff6620;
-  box-shadow:0 0 18px #00ff66;
-  z-index:1;
-  pointer-events:none;
-  animation:scan 8s linear infinite;
+/* FOOTER */
+footer{
+ text-align:center;
+ padding:30px 5px 5px;
+ color:#777;
+ font-size:10px;
+ letter-spacing:2px;
+ line-height:2;
 }
 
-@keyframes scan{
-  0%{top:-10%}
-  100%{top:110%}
-}
+footer b{color:var(--green)}
 
-@media(max-width:380px){
-  .app{gap:10px;padding:10px}
-  .logo{width:48px;height:48px;font-size:23px}
-  .name{font-size:12px}
-  .open{padding:8px;font-size:10px}
+/* MOBILE */
+@media(max-width:370px){
+ .container{padding:15px 10px}
+ .apps{gap:10px}
+ .card{padding:18px 9px}
+ .logo{width:68px;height:68px;font-size:30px}
+ .open{padding:10px 11px;font-size:10px}
+ .app-name{font-size:12px}
+ h1{letter-spacing:2px}
 }
 </style>
 </head>
@@ -181,105 +307,122 @@ body:after{
 <body>
 
 <canvas id="matrix"></canvas>
-<div class="scan"></div>
 
 <div class="container">
 
+<!-- TOP BAR -->
+<div class="topbar">
+ <h2>☠ GORILLA SPACE</h2>
+ <div class="online">
+  <span></span> SYSTEM ONLINE
+ </div>
+</div>
+
+<!-- WELCOME -->
+<header class="hero">
+
+ <div class="orb">
+  <img src="gorilla.jpg" alt="Gorilla Logo">
+ </div>
+
+ <h1>MY APPS SPACE</h1>
+
+ <p class="subtitle">
+  WELCOME TO MY <b>DIGITAL UNIVERSE</b>
+ </p>
+
+</header>
+
+<!-- APPLICATIONS -->
+<h2 class="section-title">☠ MY APPLICATIONS</h2>
+
 <div class="apps">
 
-<!-- APP 01 -->
-<div class="app">
-  <div class="logo">☠</div>
-  <div class="info">
-    <div class="name">YOUR APP NAME 01</div>
-    <div class="desc">APPLICATION // 01</div>
-  </div>
-  <a class="open" href="YOUR APP LINK HERE">OPEN ↗</a>
-</div>
-
-<!-- APP 02 -->
-<div class="app">
+ <div class="card">
   <div class="logo">⌘</div>
-  <div class="info">
-    <div class="name">YOUR APP NAME 02</div>
-    <div class="desc">APPLICATION // 02</div>
-  </div>
-  <a class="open" href="YOUR APP LINK HERE">OPEN ↗</a>
-</div>
+  <h3 class="app-name">YOUR APP NAME 01</h3>
+  <a class="open" href="YOUR APP LINK HERE">OPEN APP ↗</a>
+ </div>
 
-<!-- APP 03 -->
-<div class="app">
-  <div class="logo">◈</div>
-  <div class="info">
-    <div class="name">YOUR APP NAME 03</div>
-    <div class="desc">APPLICATION // 03</div>
-  </div>
-  <a class="open" href="YOUR APP LINK HERE">OPEN ↗</a>
-</div>
+ <div class="card">
+  <div class="logo">☠</div>
+  <h3 class="app-name">YOUR APP NAME 02</h3>
+  <a class="open" href="YOUR APP LINK HERE">OPEN APP ↗</a>
+ </div>
 
-<!-- APP 04 -->
-<div class="app">
-  <div class="logo">⚡</div>
-  <div class="info">
-    <div class="name">YOUR APP NAME 04</div>
-    <div class="desc">APPLICATION // 04</div>
-  </div>
-  <a class="open" href="YOUR APP LINK HERE">OPEN ↗</a>
-</div>
+ <div class="card">
+  <div class="logo">ϟ</div>
+  <h3 class="app-name">YOUR APP NAME 03</h3>
+  <a class="open" href="YOUR APP LINK HERE">OPEN APP ↗</a>
+ </div>
 
-<!-- APP 05 -->
-<div class="app">
+ <div class="card">
   <div class="logo">⌬</div>
-  <div class="info">
-    <div class="name">YOUR APP NAME 05</div>
-    <div class="desc">APPLICATION // 05</div>
-  </div>
-  <a class="open" href="YOUR APP LINK HERE">OPEN ↗</a>
-</div>
+  <h3 class="app-name">YOUR APP NAME 04</h3>
+  <a class="open" href="YOUR APP LINK HERE">OPEN APP ↗</a>
+ </div>
+
+ <div class="card">
+  <div class="logo">⚙</div>
+  <h3 class="app-name">YOUR APP NAME 05</h3>
+  <a class="open" href="YOUR APP LINK HERE">OPEN APP ↗</a>
+ </div>
 
 </div>
 
-<!-- CHANNELS -->
+<!-- SOCIAL -->
+<h2 class="section-title">◈ CONNECT WITH ME</h2>
+
 <div class="social">
-  <a href="YOUR YOUTUBE LINK HERE">▶ YOUTUBE</a>
-  <a href="YOUR TELEGRAM LINK HERE">✈ TELEGRAM</a>
+ <a href="YOUR YOUTUBE LINK HERE">▶ YOUTUBE</a>
+ <a href="YOUR TELEGRAM LINK HERE">✈ TELEGRAM</a>
 </div>
+
+<footer>
+ SYSTEM STATUS: <b>ONLINE ●</b><br>
+ GORILLA DIGITAL SPACE
+</footer>
 
 </div>
 
+<!-- MATRIX EFFECT -->
 <script>
 const canvas=document.getElementById("matrix");
 const ctx=canvas.getContext("2d");
 
-let width,height,columns,drops;
-const chars="01アイウエオカキクケコサシスセソABCDEFGHIJKLMNOPQRSTUVWXYZ#$%";
+let w,h,drops,columns;
+
+const chars="01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%";
 
 function resize(){
-  width=canvas.width=window.innerWidth;
-  height=canvas.height=window.innerHeight;
-  columns=Math.floor(width/15);
-  drops=Array(columns).fill(1);
+ w=canvas.width=innerWidth;
+ h=canvas.height=innerHeight;
+ columns=Math.floor(w/17);
+ drops=Array(columns).fill(1);
 }
+
 resize();
 window.addEventListener("resize",resize);
 
-function draw(){
-  ctx.fillStyle="rgba(0,0,0,0.09)";
-  ctx.fillRect(0,0,width,height);
-  ctx.fillStyle="#00ff66";
+function matrix(){
+ ctx.fillStyle="rgba(5,5,5,0.10)";
+ ctx.fillRect(0,0,w,h);
+
+ for(let i=0;i<drops.length;i++){
+  ctx.fillStyle=Math.random()>.92?"#ff2020":"#00ff41";
   ctx.font="13px monospace";
 
-  for(let i=0;i<drops.length;i++){
-    const char=chars[Math.floor(Math.random()*chars.length)];
-    ctx.fillText(char,i*15,drops[i]*15);
+  const char=chars[Math.floor(Math.random()*chars.length)];
+  ctx.fillText(char,i*17,drops[i]*17);
 
-    if(drops[i]*15>height && Math.random()>.975){
-      drops[i]=0;
-    }
-    drops[i]++;
+  if(drops[i]*17>h && Math.random()>.97){
+   drops[i]=0;
   }
+  drops[i]++;
+ }
 }
-setInterval(draw,45);
+
+setInterval(matrix,45);
 </script>
 
 </body>
