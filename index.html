@@ -4,178 +4,283 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Apps Space</title>
+<title>Apps Terminal</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+
 body{
-  font-family:Arial,sans-serif;
-  background:#030611;
-  color:#fff;
+  background:#020504;
+  color:#00ff66;
+  font-family:monospace;
   min-height:100vh;
   overflow-x:hidden;
 }
-body:before{
+
+/* Falling code background */
+#matrix{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  opacity:.20;
+  pointer-events:none;
+}
+
+/* Background light */
+body:after{
   content:"";
   position:fixed;
   inset:0;
+  z-index:0;
+  pointer-events:none;
   background:
-   radial-gradient(circle at 20% 20%,#143e87 0,transparent 35%),
-   radial-gradient(circle at 80% 70%,#501d79 0,transparent 40%),
-   radial-gradient(circle at 50% 50%,#061c3a 0,transparent 65%);
-  animation:bgMove 12s infinite alternate;
-  z-index:-2;
+    radial-gradient(ellipse at 50% 0%, #00ff661b, transparent 55%),
+    radial-gradient(ellipse at 100% 100%, #00aa4410, transparent 60%);
 }
-@keyframes bgMove{
-  from{transform:scale(1)}
-  to{transform:scale(1.2) rotate(4deg)}
-}
-.stars{
- position:fixed;inset:0;pointer-events:none;z-index:-1;
- background-image:
- radial-gradient(white 1px,transparent 1px),
- radial-gradient(#8adfff 1px,transparent 1px);
- background-size:90px 90px,150px 150px;
- animation:starMove 30s linear infinite;
- opacity:.4;
-}
-@keyframes starMove{
- from{background-position:0 0,0 0}
- to{background-position:500px 800px,-400px 600px}
-}
+
 .container{
- width:100%;max-width:850px;margin:auto;padding:35px 18px;
+  position:relative;
+  z-index:2;
+  max-width:700px;
+  margin:auto;
+  padding:25px 16px 40px;
 }
-.hero{text-align:center;padding:30px 10px 40px}
-.orb{
- width:105px;height:105px;margin:0 auto 22px;border-radius:50%;
- background:radial-gradient(circle at 35% 30%,#fff,#44d9ff 20%,#2755c9 55%,#11132d 75%);
- box-shadow:0 0 25px #00cfff,0 0 70px #285cff,0 0 120px #741aff55;
- animation:pulse 3s infinite alternate;
-}
-@keyframes pulse{
- from{transform:scale(.95);filter:brightness(1)}
- to{transform:scale(1.08);filter:brightness(1.4)}
-}
-h1{
- font-size:30px;letter-spacing:4px;
- background:linear-gradient(90deg,#fff,#60dfff,#c29bff);
- -webkit-background-clip:text;color:transparent;
-}
-.subtitle{color:#a9bddf;margin-top:12px;font-size:14px}
-.section-title{
- text-align:center;margin:25px 0;
- letter-spacing:3px;color:#83ddff;font-size:18px
-}
+
+/* App list */
 .apps{
- display:grid;grid-template-columns:repeat(2,1fr);gap:15px
+  display:flex;
+  flex-direction:column;
+  gap:15px;
 }
-.card{
- background:linear-gradient(145deg,#101b34cc,#0b1025dd);
- border:1px solid #294d82;
- border-radius:18px;padding:20px 14px;text-align:center;
- box-shadow:0 0 20px #001c4455;
- transition:.3s;
+
+.app{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:14px;
+  background:rgba(4,15,8,.88);
+  border:1px solid #00ff663d;
+  border-radius:12px;
+  box-shadow:0 0 12px #00ff6610;
+  transition:.25s;
 }
-.card:hover{
- transform:translateY(-5px);
- border-color:#55dfff;
- box-shadow:0 0 25px #00bfff44;
+
+.app:hover{
+  border-color:#00ff66;
+  box-shadow:0 0 18px #00ff6630;
+  transform:translateY(-2px);
 }
+
+/* Hacking style logo */
 .logo{
- width:65px;height:65px;border-radius:18px;
- margin:0 auto 13px;
- display:flex;align-items:center;justify-content:center;
- font-size:32px;
- background:linear-gradient(135deg,#143d83,#542a92);
- box-shadow:0 0 18px #3d8dff66;
+  width:58px;
+  height:58px;
+  flex-shrink:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border:1px solid #00ff6680;
+  border-radius:10px;
+  background:#07140b;
+  box-shadow:inset 0 0 15px #00ff6612,0 0 12px #00ff6610;
+  font-size:27px;
+  color:#00ff66;
 }
-.app-name{font-size:15px;margin-bottom:15px}
+
+.info{
+  flex:1;
+  min-width:0;
+}
+
+.name{
+  font-size:14px;
+  color:#00ff80;
+  letter-spacing:1px;
+  margin-bottom:6px;
+  overflow-wrap:anywhere;
+}
+
+.desc{
+  font-size:10px;
+  color:#78ad89;
+}
+
 .open{
- display:inline-block;text-decoration:none;color:#fff;
- background:linear-gradient(90deg,#087bdf,#7739db);
- padding:10px 18px;border-radius:30px;
- font-size:12px;font-weight:bold;letter-spacing:1px;
+  display:inline-block;
+  text-decoration:none;
+  color:#00ff66;
+  border:1px solid #00ff6680;
+  border-radius:6px;
+  padding:9px 12px;
+  font-size:11px;
+  background:#00ff6609;
+  white-space:nowrap;
 }
-.social{margin-top:35px;display:grid;gap:14px}
+
+.open:hover{
+  background:#00ff66;
+  color:#001b08;
+  box-shadow:0 0 15px #00ff66;
+}
+
+/* Social links */
+.social{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:25px;
+}
+
 .social a{
- text-decoration:none;color:white;padding:16px;
- text-align:center;border-radius:14px;font-weight:bold;
- border:1px solid #315f99;background:#111b32;
+  text-align:center;
+  text-decoration:none;
+  color:#00ff66;
+  border:1px solid #00ff6655;
+  padding:14px 8px;
+  border-radius:9px;
+  background:#061009;
+  font-size:12px;
+  transition:.2s;
 }
-.social a:hover{box-shadow:0 0 20px #28bfff66}
-footer{text-align:center;color:#7186a9;font-size:12px;padding:30px 0}
-@media(min-width:600px){
- .apps{grid-template-columns:repeat(3,1fr)}
- h1{font-size:38px}
+
+.social a:hover{
+  box-shadow:0 0 15px #00ff6633;
+  border-color:#00ff66;
+}
+
+/* Scan line */
+.scan{
+  position:fixed;
+  left:0;
+  top:-10%;
+  width:100%;
+  height:2px;
+  background:#00ff6620;
+  box-shadow:0 0 18px #00ff66;
+  z-index:1;
+  pointer-events:none;
+  animation:scan 8s linear infinite;
+}
+
+@keyframes scan{
+  0%{top:-10%}
+  100%{top:110%}
+}
+
+@media(max-width:380px){
+  .app{gap:10px;padding:10px}
+  .logo{width:48px;height:48px;font-size:23px}
+  .name{font-size:12px}
+  .open{padding:8px;font-size:10px}
 }
 </style>
 </head>
+
 <body>
-<div class="stars"></div>
+
+<canvas id="matrix"></canvas>
+<div class="scan"></div>
 
 <div class="container">
-  <header class="hero">
-    <div class="orb"></div>
-    <h1>MY APPS SPACE</h1>
-    <p class="subtitle">WELCOME TO MY DIGITAL UNIVERSE</p>
-  </header>
 
-  <h2 class="section-title">🚀 MY APPLICATIONS</h2>
+<div class="apps">
 
-  <div class="apps">
-
-    <!-- APP 01 -->
-    <div class="card">
-      <div class="logo">📱</div>
-      <h3 class="app-name">YOUR APP NAME 01</h3>
-      <br>
-      <a class="open" href="YOUR APP LINK HERE">OPEN APP ↗</a>
-    </div>
-
-    <!-- APP 02 -->
-    <div class="card">
-      <div class="logo">🌐</div>
-      <h3 class="app-name">YOUR APP NAME 02</h3>
-      <br>
-      <a class="open" href="YOUR APP LINK HERE">OPEN APP ↗</a>
-    </div>
-
-    <!-- APP 03 -->
-    <div class="card">
-      <div class="logo">⚡</div>
-      <h3 class="app-name">YOUR APP NAME 03</h3>
-      <br>
-      <a class="open" href="YOUR APP LINK HERE">OPEN APP ↗</a>
-    </div>
-
-    <!-- APP 04 -->
-    <div class="card">
-      <div class="logo">🎮</div>
-      <h3 class="app-name">YOUR APP NAME 04</h3>
-      <br>
-      <a class="open" href="YOUR APP LINK HERE">OPEN APP ↗</a>
-    </div>
-
-    <!-- APP 05 -->
-    <div class="card">
-      <div class="logo">🛠️</div>
-      <h3 class="app-name">YOUR APP NAME 05</h3>
-      <br>
-      <a class="open" href="YOUR APP LINK HERE">OPEN APP ↗</a>
-    </div>
-
+<!-- APP 01 -->
+<div class="app">
+  <div class="logo">☠</div>
+  <div class="info">
+    <div class="name">YOUR APP NAME 01</div>
+    <div class="desc">APPLICATION // 01</div>
   </div>
-
-  <h2 class="section-title">🌍 CONNECT WITH ME</h2>
-
-  <div class="social">
-    <a href="YOUR YOUTUBE CHANNEL LINK HERE">▶️ MY YOUTUBE CHANNEL</a>
-    <a href="YOUR TELEGRAM CHANNEL LINK HERE">✈️ MY TELEGRAM CHANNEL</a>
-  </div>
-
-  <footer>
-    MADE WITH ♥ | MY APPS SPACE
-  </footer>
+  <a class="open" href="YOUR APP LINK HERE">OPEN ↗</a>
 </div>
+
+<!-- APP 02 -->
+<div class="app">
+  <div class="logo">⌘</div>
+  <div class="info">
+    <div class="name">YOUR APP NAME 02</div>
+    <div class="desc">APPLICATION // 02</div>
+  </div>
+  <a class="open" href="YOUR APP LINK HERE">OPEN ↗</a>
+</div>
+
+<!-- APP 03 -->
+<div class="app">
+  <div class="logo">◈</div>
+  <div class="info">
+    <div class="name">YOUR APP NAME 03</div>
+    <div class="desc">APPLICATION // 03</div>
+  </div>
+  <a class="open" href="YOUR APP LINK HERE">OPEN ↗</a>
+</div>
+
+<!-- APP 04 -->
+<div class="app">
+  <div class="logo">⚡</div>
+  <div class="info">
+    <div class="name">YOUR APP NAME 04</div>
+    <div class="desc">APPLICATION // 04</div>
+  </div>
+  <a class="open" href="YOUR APP LINK HERE">OPEN ↗</a>
+</div>
+
+<!-- APP 05 -->
+<div class="app">
+  <div class="logo">⌬</div>
+  <div class="info">
+    <div class="name">YOUR APP NAME 05</div>
+    <div class="desc">APPLICATION // 05</div>
+  </div>
+  <a class="open" href="YOUR APP LINK HERE">OPEN ↗</a>
+</div>
+
+</div>
+
+<!-- CHANNELS -->
+<div class="social">
+  <a href="YOUR YOUTUBE LINK HERE">▶ YOUTUBE</a>
+  <a href="YOUR TELEGRAM LINK HERE">✈ TELEGRAM</a>
+</div>
+
+</div>
+
+<script>
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+let width,height,columns,drops;
+const chars="01アイウエオカキクケコサシスセソABCDEFGHIJKLMNOPQRSTUVWXYZ#$%";
+
+function resize(){
+  width=canvas.width=window.innerWidth;
+  height=canvas.height=window.innerHeight;
+  columns=Math.floor(width/15);
+  drops=Array(columns).fill(1);
+}
+resize();
+window.addEventListener("resize",resize);
+
+function draw(){
+  ctx.fillStyle="rgba(0,0,0,0.09)";
+  ctx.fillRect(0,0,width,height);
+  ctx.fillStyle="#00ff66";
+  ctx.font="13px monospace";
+
+  for(let i=0;i<drops.length;i++){
+    const char=chars[Math.floor(Math.random()*chars.length)];
+    ctx.fillText(char,i*15,drops[i]*15);
+
+    if(drops[i]*15>height && Math.random()>.975){
+      drops[i]=0;
+    }
+    drops[i]++;
+  }
+}
+setInterval(draw,45);
+</script>
+
 </body>
 </html>
