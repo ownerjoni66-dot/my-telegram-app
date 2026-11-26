@@ -1,36 +1,30 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#101a29"><title>All-in-One Mini App</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050816"><title>Space Apps</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101a29;color:#eef4ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
-header{padding:24px 20px 14px;background:linear-gradient(140deg,#15263b,#102033)}.tag{font-size:12px;letter-spacing:2px;color:#8bbcff}h1{margin:6px 0;font-size:25px}p{margin:0;color:#9fb2c9;font-size:14px}
-.wrap{padding:18px 16px 30px;max-width:620px;margin:auto}.music{background:linear-gradient(135deg,#1b3350,#1c2741);border:1px solid #294866;border-radius:22px;padding:18px;display:flex;gap:15px;align-items:center;margin-bottom:22px}.disc{width:76px;height:76px;flex:none;border-radius:50%;background:radial-gradient(circle,#172434 0 12%,#7fa7d8 13% 15%,#172434 16% 34%,#304b6c 35% 37%,#172434 38% 100%);display:grid;place-items:center;animation:spin 5s linear infinite;animation-play-state:paused}.disc.playing{animation-play-state:running}@keyframes spin{to{transform:rotate(360deg)}}.music h2{margin:0 0 4px;font-size:17px}.music p{font-size:12px}.controls{display:flex;gap:8px;margin-top:12px}.btn{border:0;border-radius:12px;padding:10px 14px;background:#438bfa;color:#fff;font-weight:700}.btn.secondary{background:#263c56;color:#dceaff}.section{font-weight:700;font-size:16px;margin:20px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{background:#19283b;border:1px solid #263c56;border-radius:16px;padding:16px;min-height:105px;color:#fff;text-decoration:none;cursor:pointer}.tile .emoji{font-size:27px}.tile strong{display:block;margin-top:7px}.tile small{color:#9fb2c9}.note{font-size:12px;line-height:1.5;color:#9fb2c9;margin-top:16px}.toast{min-height:20px;color:#9bc8ff;font-size:13px;margin-top:8px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#eaf7ff;background:#040611;overflow-x:hidden}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 45%,#102a53 0,#09132c 28%,#050816 65%,#02030a 100%)}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.star{position:absolute;background:#dff8ff;border-radius:50%;opacity:.5;animation:twinkle 3s ease-in-out infinite alternate}.star:nth-child(3n){animation-delay:1s}.star:nth-child(5n){animation-delay:2s}
+@keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:.9;transform:scale(1.25)}}
+.aurora{position:fixed;width:75vw;height:75vw;max-width:900px;max-height:900px;left:50%;top:45%;transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(from 0deg,transparent,#00d9ff18,#7a3cff25,transparent,#00eaff22,transparent);filter:blur(50px);opacity:.65;animation:rotate 22s linear infinite;pointer-events:none;z-index:0}@keyframes rotate{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.portal-wrap{position:relative;width:min(72vw,360px);aspect-ratio:1;margin:4vh auto 2vh;display:grid;place-items:center;z-index:1}.portal{width:100%;height:100%;border-radius:50%;border:1px solid #56eaff65;box-shadow:0 0 24px #00bfff35,inset 0 0 30px #00bfff20;position:absolute;animation:pulse 4s ease-in-out infinite}.portal:before,.portal:after{content:"";position:absolute;inset:8%;border-radius:50%;border:2px solid transparent;border-top-color:#7af6ff;border-right-color:#8264ff;filter:drop-shadow(0 0 8px #39dfff);animation:spin 7s linear infinite}.portal:after{inset:17%;border-width:1px;border-bottom-color:#4f9aff;border-left-color:#c58bff;animation-direction:reverse;animation-duration:11s}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{box-shadow:0 0 40px #00bfff65,inset 0 0 50px #00bfff35}}
+.core{width:43%;height:43%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#8ef7ff 10%,#27caff 25%,#5552ff70 55%,transparent 75%);filter:drop-shadow(0 0 30px #31d8ff);animation:corebeat 3s ease-in-out infinite}@keyframes corebeat{50%{transform:scale(1.12);filter:drop-shadow(0 0 45px #69eaff)}}
+main{position:relative;z-index:1;text-align:center;padding:0 18px 42px;max-width:760px;margin:auto}.tag{letter-spacing:.24em;font-size:11px;color:#83eaff;text-transform:uppercase}.title{font-size:clamp(29px,8vw,48px);font-weight:800;letter-spacing:.06em;margin:12px 0;background:linear-gradient(90deg,#d8faff,#76e7ff,#b7a0ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 25px #58caff25}.sub{color:#9fb8d9;max-width:500px;margin:0 auto 25px;line-height:1.65;font-size:14px}
+button{border:1px solid #61e8ff80;color:#eaffff;background:linear-gradient(110deg,#0c73b760,#532cb860);padding:15px 28px;border-radius:999px;font-weight:700;letter-spacing:.12em;cursor:pointer;box-shadow:0 0 22px #00caff30,inset 0 0 12px #7e5cff20;transition:.25s}button:hover,button:active{transform:translateY(-2px);box-shadow:0 0 35px #00caff65;background:linear-gradient(110deg,#158ecb90,#7549db90)}.apps{display:none;margin:30px auto 0;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.apps.show{display:grid}.app{padding:18px 14px;border-radius:18px;background:#0a1426a8;border:1px solid #61dfff30;box-shadow:inset 0 0 18px #28cfff08;backdrop-filter:blur(10px)}.app .emoji{font-size:27px}.app h3{font-size:14px;margin:8px 0 5px}.app p{font-size:11px;color:#90accd;margin:0}.foot{margin-top:32px;color:#536b8e;font-size:10px;letter-spacing:.18em}
 </style></head><body>
-<header><div class="tag">TELEGRAM MINI APP</div><h1>My All-in-One Bot ✨</h1><p>সব টুল এক জায়গায়</p></header>
-<main class="wrap">
-<section class="music"><div class="disc" id="disc">♫</div><div style="flex:1"><h2>Mini App Music</h2><p>Original loop • autoplay চেষ্টা করবে</p><div class="controls"><button class="btn" id="toggle">▶ Play</button><button class="btn secondary" id="stop">■ Stop</button></div><div class="toast" id="status"></div></div></section>
-<div class="section">📱 Apps & Tools</div><div class="grid">
-<a class="tile" href="https://www.google.com" target="_blank"><span class="emoji">🌐</span><strong>Web Browser</strong><small>Google Search</small></a>
-<a class="tile" href="https://www.youtube.com" target="_blank"><span class="emoji">▶️</span><strong>YouTube</strong><small>Video platform</small></a>
-<a class="tile" href="https://web.telegram.org" target="_blank"><span class="emoji">💬</span><strong>Telegram Web</strong><small>Open Telegram</small></a>
-<a class="tile" href="https://github.com" target="_blank"><span class="emoji">💻</span><strong>GitHub</strong><small>Code & projects</small></a>
-<a class="tile" href="https://www.wikipedia.org" target="_blank"><span class="emoji">📚</span><strong>Wikipedia</strong><small>Explore knowledge</small></a>
-<a class="tile" href="https://www.google.com/search?q=online+games" target="_blank"><span class="emoji">🎮</span><strong>Games</strong><small>Find online games</small></a>
-<a class="tile" href="https://www.google.com/search?q=qr+code+generator" target="_blank"><span class="emoji">🔳</span><strong>QR Maker</strong><small>Create QR codes</small></a>
-<a class="tile" href="https://www.google.com/search?q=online+file+tools" target="_blank"><span class="emoji">📁</span><strong>File Tools</strong><small>Online utilities</small></a>
-</div><p class="note">নোট: Telegram/Android/ব্রাউজার autoplay বন্ধ করতে পারে। তাই অটো-প্লে আটকে গেলে Play চাপো।</p></main>
+<div id="stars"></div><div class="aurora"></div>
+<div class="portal-wrap"><div class="portal"></div><div class="core"></div></div>
+<main><div class="tag">Digital universe • Portal online</div><h1 class="title">WELCOME, EXPLORER</h1><p class="sub">একটি নতুন ডিজিটাল জগতে প্রবেশ করো। তোমার অ্যাপসগুলো এক জায়গায়, এক নতুন স্পেসের ভিতরে।</p>
+<button id="openBtn" onclick="toggleApps()">🚀 &nbsp; OPEN ALL APPS</button>
+<section class="apps" id="apps">
+<a class="app" href="#" style="color:inherit;text-decoration:none"><div class="emoji">🌐</div><h3>Web App 01</h3><p>নিজের লিংক বসাও</p></a>
+<a class="app" href="#" style="color:inherit;text-decoration:none"><div class="emoji">⚡</div><h3>Web App 02</h3><p>নিজের লিংক বসাও</p></a>
+<a class="app" href="#" style="color:inherit;text-decoration:none"><div class="emoji">🛰️</div><h3>Web App 03</h3><p>নিজের লিংক বসাও</p></a>
+<a class="app" href="#" style="color:inherit;text-decoration:none"><div class="emoji">🧩</div><h3>Web App 04</h3><p>নিজের লিংক বসাও</p></a>
+</section><div class="foot">SYSTEM READY · EXPLORE THE UNIVERSE</div></main>
 <script>
-let ctx=null, playing=false, timer=null, step=0;
-// Original synthesized 8-note ambient loop (no copyrighted recording).
-const notes=[261.63,329.63,392,329.63,293.66,349.23,392,349.23];
-function note(freq,when,dur){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(.045,when+.03);g.gain.exponentialRampToValueAtTime(.0001,when+dur);o.connect(g);g.connect(ctx.destination);o.start(when);o.stop(when+dur+.02)}
-function loop(){if(!playing)return;let now=ctx.currentTime;for(let i=0;i<4;i++)note(notes[(step+i)%notes.length],now+i*.38,.34);step=(step+4)%notes.length;timer=setTimeout(loop,1500)}
-async function start(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();if(playing)return;playing=true;document.getElementById('disc').classList.add('playing');document.getElementById('toggle').textContent='❚❚ Pause';document.getElementById('status').textContent='Music is playing';loop()}catch(e){document.getElementById('status').textContent='অডিও চালু করতে Play চাপুন';}}
-function pause(){playing=false;clearTimeout(timer);if(ctx)ctx.suspend();document.getElementById('disc').classList.remove('playing');document.getElementById('toggle').textContent='▶ Play';document.getElementById('status').textContent='Paused'}
-function stop(){playing=false;clearTimeout(timer);if(ctx){ctx.close();ctx=null}step=0;document.getElementById('disc').classList.remove('playing');document.getElementById('toggle').textContent='▶ Play';document.getElementById('status').textContent='Stopped'}
-document.getElementById('toggle').onclick=()=>playing?pause():start();document.getElementById('stop').onclick=stop;
-// Attempt autoplay after page opens; browsers may require a user gesture.
-window.addEventListener('load',()=>start());
+const sky=document.getElementById('stars');for(let i=0;i<110;i++){let s=document.createElement('i');s.className='star';let z=Math.random()*2.6+0.7;s.style.width=z+'px';s.style.height=z+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDuration=(2+Math.random()*4)+'s';sky.appendChild(s)}
+function toggleApps(){const a=document.getElementById('apps');a.classList.toggle('show');document.getElementById('openBtn').textContent=a.classList.contains('show')?'✦  CLOSE APPS':'🚀  OPEN ALL APPS';if(a.classList.contains('show'))a.scrollIntoView({behavior:'smooth',block:'center'})}
 </script></body></html>
