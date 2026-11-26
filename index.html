@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#101a29"><title>All-in-One Mini App</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101a29;color:#eef4ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{padding:24px 20px 14px;background:linear-gradient(140deg,#15263b,#102033)}.tag{font-size:12px;letter-spacing:2px;color:#8bbcff}h1{margin:6px 0;font-size:25px}p{margin:0;color:#9fb2c9;font-size:14px}
+.wrap{padding:18px 16px 30px;max-width:620px;margin:auto}.music{background:linear-gradient(135deg,#1b3350,#1c2741);border:1px solid #294866;border-radius:22px;padding:18px;display:flex;gap:15px;align-items:center;margin-bottom:22px}.disc{width:76px;height:76px;flex:none;border-radius:50%;background:radial-gradient(circle,#172434 0 12%,#7fa7d8 13% 15%,#172434 16% 34%,#304b6c 35% 37%,#172434 38% 100%);display:grid;place-items:center;animation:spin 5s linear infinite;animation-play-state:paused}.disc.playing{animation-play-state:running}@keyframes spin{to{transform:rotate(360deg)}}.music h2{margin:0 0 4px;font-size:17px}.music p{font-size:12px}.controls{display:flex;gap:8px;margin-top:12px}.btn{border:0;border-radius:12px;padding:10px 14px;background:#438bfa;color:#fff;font-weight:700}.btn.secondary{background:#263c56;color:#dceaff}.section{font-weight:700;font-size:16px;margin:20px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{background:#19283b;border:1px solid #263c56;border-radius:16px;padding:16px;min-height:105px;color:#fff;text-decoration:none;cursor:pointer}.tile .emoji{font-size:27px}.tile strong{display:block;margin-top:7px}.tile small{color:#9fb2c9}.note{font-size:12px;line-height:1.5;color:#9fb2c9;margin-top:16px}.toast{min-height:20px;color:#9bc8ff;font-size:13px;margin-top:8px}
+</style></head><body>
+<header><div class="tag">TELEGRAM MINI APP</div><h1>My All-in-One Bot ✨</h1><p>সব টুল এক জায়গায়</p></header>
+<main class="wrap">
+<section class="music"><div class="disc" id="disc">♫</div><div style="flex:1"><h2>Mini App Music</h2><p>Original loop • autoplay চেষ্টা করবে</p><div class="controls"><button class="btn" id="toggle">▶ Play</button><button class="btn secondary" id="stop">■ Stop</button></div><div class="toast" id="status"></div></div></section>
+<div class="section">📱 Apps & Tools</div><div class="grid">
+<a class="tile" href="https://www.google.com" target="_blank"><span class="emoji">🌐</span><strong>Web Browser</strong><small>Google Search</small></a>
+<a class="tile" href="https://www.youtube.com" target="_blank"><span class="emoji">▶️</span><strong>YouTube</strong><small>Video platform</small></a>
+<a class="tile" href="https://web.telegram.org" target="_blank"><span class="emoji">💬</span><strong>Telegram Web</strong><small>Open Telegram</small></a>
+<a class="tile" href="https://github.com" target="_blank"><span class="emoji">💻</span><strong>GitHub</strong><small>Code & projects</small></a>
+<a class="tile" href="https://www.wikipedia.org" target="_blank"><span class="emoji">📚</span><strong>Wikipedia</strong><small>Explore knowledge</small></a>
+<a class="tile" href="https://www.google.com/search?q=online+games" target="_blank"><span class="emoji">🎮</span><strong>Games</strong><small>Find online games</small></a>
+<a class="tile" href="https://www.google.com/search?q=qr+code+generator" target="_blank"><span class="emoji">🔳</span><strong>QR Maker</strong><small>Create QR codes</small></a>
+<a class="tile" href="https://www.google.com/search?q=online+file+tools" target="_blank"><span class="emoji">📁</span><strong>File Tools</strong><small>Online utilities</small></a>
+</div><p class="note">নোট: Telegram/Android/ব্রাউজার autoplay বন্ধ করতে পারে। তাই অটো-প্লে আটকে গেলে Play চাপো।</p></main>
+<script>
+let ctx=null, playing=false, timer=null, step=0;
+// Original synthesized 8-note ambient loop (no copyrighted recording).
+const notes=[261.63,329.63,392,329.63,293.66,349.23,392,349.23];
+function note(freq,when,dur){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(.045,when+.03);g.gain.exponentialRampToValueAtTime(.0001,when+dur);o.connect(g);g.connect(ctx.destination);o.start(when);o.stop(when+dur+.02)}
+function loop(){if(!playing)return;let now=ctx.currentTime;for(let i=0;i<4;i++)note(notes[(step+i)%notes.length],now+i*.38,.34);step=(step+4)%notes.length;timer=setTimeout(loop,1500)}
+async function start(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();if(playing)return;playing=true;document.getElementById('disc').classList.add('playing');document.getElementById('toggle').textContent='❚❚ Pause';document.getElementById('status').textContent='Music is playing';loop()}catch(e){document.getElementById('status').textContent='অডিও চালু করতে Play চাপুন';}}
+function pause(){playing=false;clearTimeout(timer);if(ctx)ctx.suspend();document.getElementById('disc').classList.remove('playing');document.getElementById('toggle').textContent='▶ Play';document.getElementById('status').textContent='Paused'}
+function stop(){playing=false;clearTimeout(timer);if(ctx){ctx.close();ctx=null}step=0;document.getElementById('disc').classList.remove('playing');document.getElementById('toggle').textContent='▶ Play';document.getElementById('status').textContent='Stopped'}
+document.getElementById('toggle').onclick=()=>playing?pause():start();document.getElementById('stop').onclick=stop;
+// Attempt autoplay after page opens; browsers may require a user gesture.
+window.addEventListener('load',()=>start());
+</script></body></html>
