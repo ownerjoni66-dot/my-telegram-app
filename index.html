@@ -1,30 +1,181 @@
+
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050816"><title>Space Apps</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Apps Space</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#eaf7ff;background:#040611;overflow-x:hidden}
-body{min-height:100vh;background:radial-gradient(ellipse at 50% 45%,#102a53 0,#09132c 28%,#050816 65%,#02030a 100%)}
-#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.star{position:absolute;background:#dff8ff;border-radius:50%;opacity:.5;animation:twinkle 3s ease-in-out infinite alternate}.star:nth-child(3n){animation-delay:1s}.star:nth-child(5n){animation-delay:2s}
-@keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:.9;transform:scale(1.25)}}
-.aurora{position:fixed;width:75vw;height:75vw;max-width:900px;max-height:900px;left:50%;top:45%;transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(from 0deg,transparent,#00d9ff18,#7a3cff25,transparent,#00eaff22,transparent);filter:blur(50px);opacity:.65;animation:rotate 22s linear infinite;pointer-events:none;z-index:0}@keyframes rotate{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.portal-wrap{position:relative;width:min(72vw,360px);aspect-ratio:1;margin:4vh auto 2vh;display:grid;place-items:center;z-index:1}.portal{width:100%;height:100%;border-radius:50%;border:1px solid #56eaff65;box-shadow:0 0 24px #00bfff35,inset 0 0 30px #00bfff20;position:absolute;animation:pulse 4s ease-in-out infinite}.portal:before,.portal:after{content:"";position:absolute;inset:8%;border-radius:50%;border:2px solid transparent;border-top-color:#7af6ff;border-right-color:#8264ff;filter:drop-shadow(0 0 8px #39dfff);animation:spin 7s linear infinite}.portal:after{inset:17%;border-width:1px;border-bottom-color:#4f9aff;border-left-color:#c58bff;animation-direction:reverse;animation-duration:11s}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{box-shadow:0 0 40px #00bfff65,inset 0 0 50px #00bfff35}}
-.core{width:43%;height:43%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#8ef7ff 10%,#27caff 25%,#5552ff70 55%,transparent 75%);filter:drop-shadow(0 0 30px #31d8ff);animation:corebeat 3s ease-in-out infinite}@keyframes corebeat{50%{transform:scale(1.12);filter:drop-shadow(0 0 45px #69eaff)}}
-main{position:relative;z-index:1;text-align:center;padding:0 18px 42px;max-width:760px;margin:auto}.tag{letter-spacing:.24em;font-size:11px;color:#83eaff;text-transform:uppercase}.title{font-size:clamp(29px,8vw,48px);font-weight:800;letter-spacing:.06em;margin:12px 0;background:linear-gradient(90deg,#d8faff,#76e7ff,#b7a0ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 25px #58caff25}.sub{color:#9fb8d9;max-width:500px;margin:0 auto 25px;line-height:1.65;font-size:14px}
-button{border:1px solid #61e8ff80;color:#eaffff;background:linear-gradient(110deg,#0c73b760,#532cb860);padding:15px 28px;border-radius:999px;font-weight:700;letter-spacing:.12em;cursor:pointer;box-shadow:0 0 22px #00caff30,inset 0 0 12px #7e5cff20;transition:.25s}button:hover,button:active{transform:translateY(-2px);box-shadow:0 0 35px #00caff65;background:linear-gradient(110deg,#158ecb90,#7549db90)}.apps{display:none;margin:30px auto 0;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.apps.show{display:grid}.app{padding:18px 14px;border-radius:18px;background:#0a1426a8;border:1px solid #61dfff30;box-shadow:inset 0 0 18px #28cfff08;backdrop-filter:blur(10px)}.app .emoji{font-size:27px}.app h3{font-size:14px;margin:8px 0 5px}.app p{font-size:11px;color:#90accd;margin:0}.foot{margin-top:32px;color:#536b8e;font-size:10px;letter-spacing:.18em}
-</style></head><body>
-<div id="stars"></div><div class="aurora"></div>
-<div class="portal-wrap"><div class="portal"></div><div class="core"></div></div>
-<main><div class="tag">Digital universe • Portal online</div><h1 class="title">WELCOME, EXPLORER</h1><p class="sub">একটি নতুন ডিজিটাল জগতে প্রবেশ করো। তোমার অ্যাপসগুলো এক জায়গায়, এক নতুন স্পেসের ভিতরে।</p>
-<button id="openBtn" onclick="toggleApps()">🚀 &nbsp; OPEN ALL APPS</button>
-<section class="apps" id="apps">
-<a class="app" href="#" style="color:inherit;text-decoration:none"><div class="emoji">🌐</div><h3>Web App 01</h3><p>নিজের লিংক বসাও</p></a>
-<a class="app" href="#" style="color:inherit;text-decoration:none"><div class="emoji">⚡</div><h3>Web App 02</h3><p>নিজের লিংক বসাও</p></a>
-<a class="app" href="#" style="color:inherit;text-decoration:none"><div class="emoji">🛰️</div><h3>Web App 03</h3><p>নিজের লিংক বসাও</p></a>
-<a class="app" href="#" style="color:inherit;text-decoration:none"><div class="emoji">🧩</div><h3>Web App 04</h3><p>নিজের লিংক বসাও</p></a>
-</section><div class="foot">SYSTEM READY · EXPLORE THE UNIVERSE</div></main>
-<script>
-const sky=document.getElementById('stars');for(let i=0;i<110;i++){let s=document.createElement('i');s.className='star';let z=Math.random()*2.6+0.7;s.style.width=z+'px';s.style.height=z+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDuration=(2+Math.random()*4)+'s';sky.appendChild(s)}
-function toggleApps(){const a=document.getElementById('apps');a.classList.toggle('show');document.getElementById('openBtn').textContent=a.classList.contains('show')?'✦  CLOSE APPS':'🚀  OPEN ALL APPS';if(a.classList.contains('show'))a.scrollIntoView({behavior:'smooth',block:'center'})}
-</script></body></html>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Arial,sans-serif;
+  background:#030611;
+  color:#fff;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+   radial-gradient(circle at 20% 20%,#143e87 0,transparent 35%),
+   radial-gradient(circle at 80% 70%,#501d79 0,transparent 40%),
+   radial-gradient(circle at 50% 50%,#061c3a 0,transparent 65%);
+  animation:bgMove 12s infinite alternate;
+  z-index:-2;
+}
+@keyframes bgMove{
+  from{transform:scale(1)}
+  to{transform:scale(1.2) rotate(4deg)}
+}
+.stars{
+ position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background-image:
+ radial-gradient(white 1px,transparent 1px),
+ radial-gradient(#8adfff 1px,transparent 1px);
+ background-size:90px 90px,150px 150px;
+ animation:starMove 30s linear infinite;
+ opacity:.4;
+}
+@keyframes starMove{
+ from{background-position:0 0,0 0}
+ to{background-position:500px 800px,-400px 600px}
+}
+.container{
+ width:100%;max-width:850px;margin:auto;padding:35px 18px;
+}
+.hero{text-align:center;padding:30px 10px 40px}
+.orb{
+ width:105px;height:105px;margin:0 auto 22px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff,#44d9ff 20%,#2755c9 55%,#11132d 75%);
+ box-shadow:0 0 25px #00cfff,0 0 70px #285cff,0 0 120px #741aff55;
+ animation:pulse 3s infinite alternate;
+}
+@keyframes pulse{
+ from{transform:scale(.95);filter:brightness(1)}
+ to{transform:scale(1.08);filter:brightness(1.4)}
+}
+h1{
+ font-size:30px;letter-spacing:4px;
+ background:linear-gradient(90deg,#fff,#60dfff,#c29bff);
+ -webkit-background-clip:text;color:transparent;
+}
+.subtitle{color:#a9bddf;margin-top:12px;font-size:14px}
+.section-title{
+ text-align:center;margin:25px 0;
+ letter-spacing:3px;color:#83ddff;font-size:18px
+}
+.apps{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:15px
+}
+.card{
+ background:linear-gradient(145deg,#101b34cc,#0b1025dd);
+ border:1px solid #294d82;
+ border-radius:18px;padding:20px 14px;text-align:center;
+ box-shadow:0 0 20px #001c4455;
+ transition:.3s;
+}
+.card:hover{
+ transform:translateY(-5px);
+ border-color:#55dfff;
+ box-shadow:0 0 25px #00bfff44;
+}
+.logo{
+ width:65px;height:65px;border-radius:18px;
+ margin:0 auto 13px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:32px;
+ background:linear-gradient(135deg,#143d83,#542a92);
+ box-shadow:0 0 18px #3d8dff66;
+}
+.app-name{font-size:15px;margin-bottom:15px}
+.open{
+ display:inline-block;text-decoration:none;color:#fff;
+ background:linear-gradient(90deg,#087bdf,#7739db);
+ padding:10px 18px;border-radius:30px;
+ font-size:12px;font-weight:bold;letter-spacing:1px;
+}
+.social{margin-top:35px;display:grid;gap:14px}
+.social a{
+ text-decoration:none;color:white;padding:16px;
+ text-align:center;border-radius:14px;font-weight:bold;
+ border:1px solid #315f99;background:#111b32;
+}
+.social a:hover{box-shadow:0 0 20px #28bfff66}
+footer{text-align:center;color:#7186a9;font-size:12px;padding:30px 0}
+@media(min-width:600px){
+ .apps{grid-template-columns:repeat(3,1fr)}
+ h1{font-size:38px}
+}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<div class="container">
+  <header class="hero">
+    <div class="orb"></div>
+    <h1>MY APPS SPACE</h1>
+    <p class="subtitle">WELCOME TO MY DIGITAL UNIVERSE</p>
+  </header>
+
+  <h2 class="section-title">🚀 MY APPLICATIONS</h2>
+
+  <div class="apps">
+
+    <!-- APP 01 -->
+    <div class="card">
+      <div class="logo">📱</div>
+      <h3 class="app-name">YOUR APP NAME 01</h3>
+      <br>
+      <a class="open" href="YOUR APP LINK HERE">OPEN APP ↗</a>
+    </div>
+
+    <!-- APP 02 -->
+    <div class="card">
+      <div class="logo">🌐</div>
+      <h3 class="app-name">YOUR APP NAME 02</h3>
+      <br>
+      <a class="open" href="YOUR APP LINK HERE">OPEN APP ↗</a>
+    </div>
+
+    <!-- APP 03 -->
+    <div class="card">
+      <div class="logo">⚡</div>
+      <h3 class="app-name">YOUR APP NAME 03</h3>
+      <br>
+      <a class="open" href="YOUR APP LINK HERE">OPEN APP ↗</a>
+    </div>
+
+    <!-- APP 04 -->
+    <div class="card">
+      <div class="logo">🎮</div>
+      <h3 class="app-name">YOUR APP NAME 04</h3>
+      <br>
+      <a class="open" href="YOUR APP LINK HERE">OPEN APP ↗</a>
+    </div>
+
+    <!-- APP 05 -->
+    <div class="card">
+      <div class="logo">🛠️</div>
+      <h3 class="app-name">YOUR APP NAME 05</h3>
+      <br>
+      <a class="open" href="YOUR APP LINK HERE">OPEN APP ↗</a>
+    </div>
+
+  </div>
+
+  <h2 class="section-title">🌍 CONNECT WITH ME</h2>
+
+  <div class="social">
+    <a href="YOUR YOUTUBE CHANNEL LINK HERE">▶️ MY YOUTUBE CHANNEL</a>
+    <a href="YOUR TELEGRAM CHANNEL LINK HERE">✈️ MY TELEGRAM CHANNEL</a>
+  </div>
+
+  <footer>
+    MADE WITH ♥ | MY APPS SPACE
+  </footer>
+</div>
+</body>
+</html>
